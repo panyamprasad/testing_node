@@ -1,0 +1,29 @@
+//---> 1. How EC2 will work?
+//          - In EC2 instance work there are multiple components are involved.
+//          - Before EC2 Work flow we have to understand the EC2 components.
+//          - Like: AMI, Instance Type, EBS, Key-Pair, VPC, Subnet, Security Group, IAM Role
+
+//---> AMI:
+//          - AMI means Amazon Machine Image.
+//          - It is a Template, It's contains the information required to lunch EC2 Instance.
+//          - It contains the operating system and other required configuration.
+//          - We can also create the Custom AMIs and use them to lunch multiple instance with similar configuration.
+
+//---> Instance Type:
+//          - Instance type means nothing but CPU & RAM
+//          - Based on the application requirements, uses we can choose the Instance types.
+//          - There are different types of instance will be there.
+//          - T-Family: It will be less cost, when we have less traffic will use this like QA/Dev
+//          - M-Family: Mostly will use Production, when we have continuously traffic.
+//          - C-Family: When we CPU instance operations, batch processing will use this.
+//          - R-Family: Use this for Memory based operations will use.
+//          - Like this multiple instance types will be there.
+
+//---> EBS:
+//          - EBS stands for Elastic Block Store.
+//          - Used this for storage purpose. Like Hard disk.
+//          - Use this we can store logs, files and data.
+
+//---> VPC & Subnet:
+//          - VPC means Virtual Private Cloud.
+//          - A subnet is smaller network inside the VPC.

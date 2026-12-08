@@ -2,7 +2,7 @@
 // 		- git rebase:
 // 			1. Before commit or merge we have to take the latest changes from the main branch it will clean the commit history.
 // 			2. And It will avoid the conflicts during the pull request.
-		
+//	
 // 		- git merge:
 // 			1. Merge combined the two branched history together. And it keeps the commit history as is. 
 // 			2. It will create a new merge commit.

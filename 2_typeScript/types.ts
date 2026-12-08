@@ -17,11 +17,12 @@ const user11: User = {
     address: 4234234234,
     pincode: 42423
 }
+
+
 type user = {
     name: string
     email: string
 }
-
 
 type depart = {
     department: string

@@ -2,6 +2,16 @@
 //      1. Middleware is the function, it will run before request reaches the controller.
 //      2. Middleware modify the request, validate something, log data and stop request if anything goes wrong.
 //      3. Middleware is commonly used to handle the common code, instead of writing duplicate code. Maintain the authentication/ logging in one place.
+class ValidationMiddleware implements NestMiddleware {
+    use(req: Request, res: Response, next: NextFunction){
+        if(!req.body.clientId){
+            return res.status(400).json({
+                message:'clientId is required'
+            })
+        }
+        next();
+    }
+}
 
 // 2. Guards
 //      1. Guards are used to decide whether the request is allowed or not. It means it's validate the request.
@@ -23,6 +33,11 @@
 //              Request → /users/10
 //              "10"(string)
 //              Pipe converts → 10(number)
+@Get(':id')
+getUser(@Param('id', ParseIntPipe) id: number) {
+  console.log(typeof id); // number
+  console.log(id);        // 123
+}
 //      4. Different types of Pipes:
 //          1. Transformation Pipe: Used to transform data from one type to another type.
 //          2. Validation Pipe: 

@@ -7,4 +7,3 @@
 //7. How you will guys do the new sprints, and new epic and stories? Who will design the jira board?
 //8. What are the Layers?
 //9. Over related to project he asked the questions and answers?
-

@@ -7,6 +7,7 @@
 //----------------------------------------------------------------------------------------------------------------------
 
 //---> 7. How will do the rollback the data from the database if any service fails in microservices?
+
 //----------------------------------------------------------------------------------------------------------------------
 
 //---> 8. Do you know the database design standards? Did you done any thing from your project?
@@ -52,7 +53,7 @@ console.log(sortingArray([1,0,2,0,3,0,4]))
 //              2. And all modules deployed at once.
 //              3. If one small change happen we have to deploy entire code.
 //              4. if any issue happen it will impact all features.
-//              5. But we can easily debug, deploy better for small applications.
+//              5. But we can easily debug, deploy, better for small applications.
 //
 //         MicroServices:
 //              1. Using this we can divide the large scale applications into small small services.
@@ -69,7 +70,7 @@ console.log(sortingArray([1,0,2,0,3,0,4]))
 //
 //          Synchronous:
 //                  1. In Synchronous the tasks will execute one by one.
-//                  2. If first one complete the it will go next, so the blocking will happen.
+//                  2. If first one complete, it will go next, so the blocking will happen.
 //                  3. it is simple and easy to understand.
 //                  4. Better for small tasks.
 //              Adv: Easily debugging, understand.  DisAd: Blocking, time taking, not suitable for complete and multiple tasks.
@@ -108,7 +109,7 @@ console.log(sortingArray([1,0,2,0,3,0,4]))
 //                  5. Because it will support multiple security mechanisms using the WS-Security standard, 
 //                        - and it will support the following security features: Like
 //                              a. Username Token
-//                              b. X-509 Digital Certificate
+//         6                     b. X-509 Digital Certificate
 //                              c. SAML Token
 //                              c. Encryption
 //                              d. Digital Signature

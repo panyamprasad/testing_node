@@ -170,6 +170,14 @@
 //         the memory cannot be released by the garbage collector.
 //      3. Over time, this unused memory keeps growing, reducing available memory, 
 //         which can slow down the application or even cause it to crash.
+// 1. Common causes and how to fix them
+// Cause	            Example	How to fix
+// Global variables	    Storing too much data globally	Keep data local and limit its lifetime
+// Unbounded cache	    Continuously adding data to a Map	Set a maximum size or TTL
+// Event listeners	    Adding listeners repeatedly	Remove listeners when no longer needed
+// Timers	            setInterval() continues running	Call clearInterval()
+// Closures	            Functions retain large objects	Release unnecessary references
+// Streams	            Data is buffered without limits	Use streams and proper backpressure
 //   -----------------------------------------------------------------------------
 
 // 9. What are the advantages of lambda?
@@ -189,6 +197,10 @@
 //          1. SQS means Simple Queue Service.           
 //          2. Used to store and publish the messages to the subscribers.
 //          3. We can store the message or event we can distribute the message to subscribers when they required.
+//          4. Default visibility timeout is 30 seconds, but we can configure it based on our requirement.
+//          5. Maximum visibility timeout is 12 hours, and minimum is 0 seconds.
+//  Retention: how long SQS keeps the message → up to 14 days [minimum 1 minute, maximum 14 days, default 4 days]
+//  Visibility timeout: how long a received message is hidden from other consumers → up to 12 hours  
 
 // 11. What is the EC2?
 // 12. What is the microServices?

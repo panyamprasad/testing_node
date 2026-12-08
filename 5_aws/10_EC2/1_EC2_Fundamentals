@@ -1,0 +1,40 @@
+//---> 1. What is EC2?
+//          - EC2 stands for Elastic Compute Cloud.
+//          - EC2 is AWS service, it will allows us to create Virtual servers in the cloud.
+//          - Based on our application requirements, we can choose the operating system, CPU, memory and storage configurations.
+//          - We can Install NodeJs, Python, Java... etc
+//          - Use this we can deploy our applications and make it available to users.
+
+//---> 2. Why do we need EC2?
+//          - For example we have the developed one applications, to maintain this we need one server.
+//          - So Instead of maintain the physical server, we can use the AWS EC2, we can deploy project.
+//          - We can create the servers what we need.
+//          - We can choose the CPU and RAM What we need.
+//          - And we can install the software what we need based on project.
+//          - And we can increase and decrease the server capacity based on use.
+//          - How much resource will use that much we can pay.
+
+//---> 3. How EC2 Works?
+//          - Consider that our Node.Js application is deployed to EC2.
+//          - When User sends a request through the frontEnd or PostMan.
+//          - The request travels through the internet.
+//          - Request reaches to EC2 server.
+//          - NodeJs application process the request.
+//          - And execute the business logic and communicate to the database.
+//          - And application send response back to client.
+//     Note:
+//          - During this process we can use API Gateway if required, for routing and authentication & authorization purpose.
+//          - Or else use the Load balancer, Distribute incoming traffic across multiple servers.
+//          - If required combination also we can build the process.
+
+//---> 4. Why should we use EC2?
+//          - Use this we can create server based on requirements.
+//          - We can install any software if required.
+//          - Use this we can run applications continually.
+//          - Use this we can increase and decrease server capacity.
+//          - Run multiple applications on a server.
+//          - Security, IAM Roles and network Access.
+
+//---> 5. Give one example where you would choose EC2 instead of Lambda?
+//          - EC2: Use it when we need to run the server continuously, and want to more control over the server will go with EC2.
+//          - Lambda: When we want to execute any task based on the event or request will go with Lambda.

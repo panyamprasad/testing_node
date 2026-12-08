@@ -3,7 +3,7 @@
 // 1. What is Aws S3?
     // S3 means simple storage service, use this we can store and retrieve the data at any time and any where.
     // It is similar to hardDisk, we can store files like images, videos and audios.
-    // it is durable it means the data is safe even if anything fail in aws services.
+    // It is durable it means the data is safe even if anything fail in aws services.
     // S3 is scalable, secure and cheep.
 
 // 2. What is S3 bucket and object?

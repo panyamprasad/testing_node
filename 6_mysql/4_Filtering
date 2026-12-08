@@ -1,0 +1,47 @@
+// Filtering:
+//      - There are two types of filtering:
+//          1. WHERE clause: It is used to filter the records based on specific condition.
+//          2. HAVING clause: It is used to filter the grouped records based on specific condition.
+
+// Grouping:
+//      - GROUP BY:
+//          - This is used to group the records based on specific column.
+//          - It is used with aggregate functions like COUNT, SUM, AVG, MAX, MIN to get the summary of the data.
+
+// Example of WHERE clause:
+SELECT * FROM employees WHERE salary > 50000;
+
+// Example of HAVING clause:
+SELECT department, AVG(salary) as avg_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 60000;
+
+// Example of GROUP BY clause:
+SELECT department, COUNT(*) as total_employees
+FROM employees
+GROUP BY department;
+
+
+// Example of Group By with multiple columns with where clause and having clause:
+SELECT department, gender, COUNT(*) as total_employees
+FROM employees
+WHERE salary > 50000
+GROUP BY department, gender
+HAVING COUNT(*) > 5;
+
+
+// What is the difference between WHERE and HAVING?
+//      - WHERE clause is used to filter the records before grouping.
+//      - HAVING clause is used to filter the records after grouping.
+//      - WHERE clause can be used with any column, but HAVING clause can only be used with aggregate functions.
+// Example of WHERE clause with multiple conditions:
+SELECT * FROM employees WHERE salary > 50000 AND position = 'Software Engineer';
+// Example of HAVING clause with multiple conditions:
+SELECT department, AVG(salary) as avg_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 60000;
+
+
+

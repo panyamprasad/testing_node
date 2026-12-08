@@ -49,26 +49,39 @@ async function gerUsers(): Promise<User[]> {
 		return users;
 	} catch (err) {
 		console.log(err);
+		throw err;
 	}
 }
 
-//		Fetch the data and return only id, name and email.
-async function gerUsers(): Promise<User[]> {
-	try {
-		const res = await fetch('https://jsonplaceholder.typicode.com/users');
+interface UserData {
+	id: number;
+	name: string;
+	email: String;
+}
 
-		if (!res.ok) {
-			throw new Error('Error');
-		}
-		const users: User[] = await res.json();
-		return users.map((user) => {
-			id: user.id,
-				name: user.name,
-					email: user.email
-		});
-	} catch (err) {
-		console.log(err);
-	}
+// Fetch the data and return only id, name and email.
+async function getUsers(): Promise<UserData[]> {
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const users: User[] = await response.json();
+
+        return users.map((user) => ({
+            id: user.id,
+            name: user.name,
+            email: user.email
+        }));
+
+    } catch (error) {
+        console.error("Failed to fetch users:", error);
+        throw error;
+    }
 }
 
 //      ---------------------------------------------------------------------------------

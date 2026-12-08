@@ -433,6 +433,7 @@ if ('NodeJs') {
     //      ---------------------------------------------------------------------------
     //
     //      9. What causes Event Loop Blocking?
+    
     //          1. Basically the event loop will block compare to asynchronous more synchronous calls it will happen.
     //          2. Like huge loop conditions, large JSON parsing, Encryption etc.
     //          3. To overcome this problem we have to use workThreads, SQS, background jobs we have to use.
@@ -934,55 +935,37 @@ if ('AWS') {
     }
     //
     else if('Scenario_Based') {
-        //          1. Your API was responding in 200ms earlier, now it takes 5 seconds. What will you do?
-        //              1. First I will check the Cloud watch logs and metrics.
-        //              2. Then I will check the issue is in 
-        //                      - lambda execution, 
-        //                      - database quires,
-        //                      - External Api calls,
-        //                      - Cold start
-        //              3. Then I will find the root cause and fix the issue and recheck again.
-        //          -------------------------------------------------------
+        //  1. Your API was responding in 200ms earlier, now it takes 5 seconds. What will you do?
+        //      - First I will check the Cloud watch logs and metrics.
+        //      - Then I will check the issue is in 
+        //          - lambda execution, 
+        //          - database quires,
+        //          - External Api calls,
+        //          - Cold start
+        //      - Then I will find the root cause and fix the issue and recheck again.
+        // -------------------------------------------------------
         //
-        //        2. Yesterday API received 1,000 requests/hour. Today it receives 100,000 requests/hour. What will you do?
-        //        3. How did you handle a sudden traffic spike in production?
-        //        4. Suppose 1 million requests suddenly come. What will you do?
-        //        5. You increased concurrency from 200 to 400, but still the problem exists. What next?
-        //        6. How will you identify whether Lambda or DynamoDB is the problem?
-        //        7. What happens if your Lambda receives a huge number of requests suddenly?  
+        //  2. Yesterday API received 1,000 requests/hour. Today it receives 100,000 requests/hour. What will you do?
+        //  3. How did you handle a sudden traffic spike in production?
+        //  4. Suppose 1 million requests suddenly come. What will you do?
+        //  5. You increased concurrency from 200 to 400, but still the problem exists. What next?
+        //  6. How will you identify whether Lambda or DynamoDB is the problem?
+        //  7. What happens if your Lambda receives a huge number of requests suddenly?  
+        //      
+        //      - If suddenly the traffic is Increased, first I will stabilize the production server, Instead of increasing
+        //        Lambda Concurrency.
+        //      - Then I will check the cloudWatch logs, metrics, and try to understand and Identify the Bottleneck.
+        //      - And check the Lambda duration, concurrency, throttling, APIGateway Errors, Database CPU, Slow Queries
+        //        and downstream servers performance.
+        //      - If Lambda is the bottleneck, and the downstream servers able to handle more traffic, we can carefully
+        //        Increase the Lambda Concurrency.
+        //      - If downstream have already overloaded, we can't increase concurrency.
+        //      - Better to we can use the Gateway RateLimit and throttling configuration to control the traffic.
+        //      - And for non-critical operations, better to we can use asynchronous processing like SQS.
+        //      - And inform to team to monitor the system continuously until the traffic is stable.
+        //      - Once the traffic is came normal, we can investigate and find the solution if the same traffic cam in feature.
         //
-        //          - Answer for Above all questions:
-        //          If suddenly 1 million requests come to production, my first priority is to protect and stabilize 
-        //          the production system. I would not immediately increase Lambda concurrency without understanding the problem.
-
-        //          First, I would check CloudWatch to see what is happening — Lambda invocations, concurrency, 
-        //          throttling, execution time, errors, and timeouts.
-
-        //          Then I would check the downstream services such as DynamoDB and external APIs to 
-        //          identify where the bottleneck is.
-
-        //          If the system is overloaded, I would use the existing API Gateway throttling or rate-limiting configuration 
-        //          to control the incoming traffic and protect the backend.
-
-        //          If Lambda is the bottleneck and the downstream services can handle more traffic, I would carefully increase 
-        //          the Lambda concurrency. If the downstream service is already overloaded, I would not increase Lambda
-        //          concurrency because that could make the problem worse.
-
-        //          At the same time, I would inform the team and monitor the system continuously until the traffic comes 
-        //          back under control.
-
-        //          After the production issue is stabilized, I would analyze why the sudden traffic happened and make 
-        //          permanent improvements so the system can handle similar traffic in the future.
-
-        //          So my approach is:
-
-        //          **Stabilize → Monitor → Find the bottleneck → Control traffic → Scale where required → Fix the root cause
-        //          → Prevent it in the future.**
-
-        //          **First stabilize the production system → identify the bottleneck → fix the actual problem → 
-        //          monitor the system → make preventive changes.**
-
-        //          -------------------------------------------------------
+        // -------------------------------------------------------
         //
         //          3. How would process 1million orders asynchronously?
         //              Answer: API Gateway → Lambda → SQS → Worker Lambda → DynamoDB.
@@ -1394,4 +1377,39 @@ if ("Why do you want join") {
     // 2. And it will provides good opportunities to learn, grown and work on challenging projects.
     // 3. I believe my experience and skills can add values to the organization.
     // 4. At the same time I can enhance my knowledge and career to work with good experience teams and new technologies.
+}
+//---------------------------------------------------------------------------------------------------------------------------
+
+if('Migration'){
+    // 1. If we want to migrate any project from one technology to another technology, or one cloud to another cloud,
+    //    first we have to understand the existing system, and it's architecture, and how it is working.
+    // 2. Then we have to identify the what changes are needed and what problems might happens during migration.
+    // 3. Then we should prepare the migration plan, I mean documentation like what dependencies should we migrate, what
+    //    packages are needed, what are the new packages we need to add.
+    // 4. Then we have to create new branch, and take the backup of existing application.
+    // 5. Then we make the required code changes and perform the unit testing, integration and other testing.
+    // 6. Once everything works fine in local, we can deploy the code to local env like QA, UAT and Pre-Prod.
+    // 7. Finally monitor the application, and check the logs and performance.
+    // Easy way to remember the steps:
+            // 1. Understand the existing application.
+            // 2. Check dependencies and possible issues.
+            // 3. Prepare a migration plan.
+            // 4. Take backups and create a branch.
+            // 5. Make the required changes.
+            // 6. Perform testing.
+            // 7. Validate in QA.
+            // 8. Deploy to production.
+            // 9. Monitor the application.
+            // 10. Keep a rollback plan.
+}
+//---------------------------------------------------------------------------------------------------------------------------
+
+if('Team_Handling'){
+    // - In my current organization, I didn't handle any team, When my previous organization
+    //  1. I handled a team of 3 members in VCM Project.
+    //  2. I have coordinates the team members and followed up on their progress.
+    //  3. I performed the code reviews to maintain the code quality.
+    //  4. Doing the analysis for new requirements and create the userStories for epics and assign to team members.
+    //  5. And I have helping the team members if they face any technical issues.
+    //  6. And Daily wise I am joining the SOS calls and update the work progress details to Client.
 }

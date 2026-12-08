@@ -1,6 +1,6 @@
 // Functions:
 // Normal Function
-function test(){
+function test(){6
     return console.log("Hello world");
 }
 

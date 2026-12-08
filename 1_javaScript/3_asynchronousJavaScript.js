@@ -51,7 +51,7 @@ getData().then(() => {
 //
 //---> Async/Await
 //      1. Async/Await is just cleaner way to use promises.
-//      2. Instead of using .then() and . catch() we can use  async/await to handle the promises.
+//      2. Instead of using .then() and . catch() we can use async/await to handle the promises.
 //      3. Await tell the JavaScript to wait until the promise is done, and it will execute the next line of code.
 //      4. We can use try/catch block to handle the error.
 

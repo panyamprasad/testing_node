@@ -70,7 +70,6 @@
 //          1. First will check the cloudFormation Event Tab, it will provide full information about the issue.
 //          2. Then will check the cloudformation template configuration.
 //          3. Like Parameter values, IAM Permissions before redeploying the template.
-//
 
 // ---- Scenario Based ----
 //---> Deployment failed midway. What will you do?

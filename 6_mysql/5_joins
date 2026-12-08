@@ -1,0 +1,27 @@
+// JOINS:
+//      - JOIN is used to combine rows from two or more tables based on a related column between them.
+//      - There are several types of JOINs:
+//          1. INNER JOIN: Returns only the rows that have matching values in both tables.
+//          2. LEFT JOIN: Returns all the rows from the left table and the matched rows from the right table.
+//          3. RIGHT JOIN: Returns all the rows from the right table and the matched rows from the left table.
+//          4. FULL OUTER JOIN: Returns all the rows from both tables.
+
+// Example of INNER JOIN:
+SELECT employees.name, departments.department_name
+FROM employees
+INNER JOIN departments ON employees.department_id = departments.id;
+
+// Example of LEFT JOIN:
+SELECT employees.name, departments.department_name
+FROM employees
+LEFT JOIN departments ON employees.department_id = departments.id;
+
+// Example of RIGHT JOIN:
+SELECT employees.name, departments.department_name
+FROM employees
+RIGHT JOIN departments ON employees.department_id = departments.id;
+
+// Example of FULL OUTER JOIN:
+SELECT employees.name, departments.department_name
+FROM employees
+FULL OUTER JOIN departments ON employees.department_id = departments.id;

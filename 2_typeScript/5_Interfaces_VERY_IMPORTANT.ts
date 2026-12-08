@@ -102,7 +102,7 @@ interface User {
     email: string;
     password: string;
 }
-``
+
 // 1. partial: It will mark as all or optional
 type UpdateUser = Partial<User>;
 

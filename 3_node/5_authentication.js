@@ -70,23 +70,14 @@
 // ------------------------------------------------------------------
     // Common Interview Questions:
 
-    // Difference between authentication & authorizations?
-    // Ans:
-            // Authentication: Authentication verify the user identity.
-            // Authorizations: Authorization means permissions, based on role should we provide the access.
-    
-    //-------------------------------------------------------------
-
-    //  What is difference between Session / JWT tokens?
-    // Ans:
-            // Session token: When user login, server store the user data in db and creates the sessionID. And every request should we send this sessionId or cookie, server verify the id and find the user.
-            // JWT token: After login the server creates the signed token with user data, it includes user ID or role. Every request should send this token in headers and server identify the user and give the response.
-    
-    //-------------------------------------------------------------
-    
-    // What is Oauth 2.0?
-    // Ans:
-            // OAuth 2.0 is using to get the access for third-party providers like google, github. No need to send the userName and      password. Application get the access token from the providers.
+    // What is Difference Between AccessToken & Bearer Token?
+    // AccessToken:
+    //      - Access Token means credentials, Used this to access the protected resources.
+    //
+    // Bearer Token:
+    //      - Bearer Token means authentication schema.
+    //      - Using this send the token in Http authorization header.
+    //      - Bearer Token is nothing but it is a format of token passing.
     
     //-------------------------------------------------------------
 
@@ -117,5 +108,6 @@
     //-------------------------------------------------------------
 
     // What is different between HTTP & HTTPS?
-        // Using HTTPs it will send the data as plain text format, everyone can access the user data or sensitive data. Like Username & Password.
+        // HTTP & HTTPs these two are the two different protocols for sending the data to server.
+        // Using HTTP it will send the data as plain text format, everyone can access the user data or sensitive data. Like Username & Password.
         // But Using HTTPS it will encrypted the data during the transmission. So HTTPS is more secure because attackers can't access the data.

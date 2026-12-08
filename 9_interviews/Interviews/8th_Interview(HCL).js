@@ -110,7 +110,7 @@
 
 // ---> 8. How do you improve the database performance?
 // 		    1. We have to use the index, instead of scan full table.
-// 		    2. Optimize queries.
+// 		    2. Optimize queries, Instead of fetch the all fields use Projection Expression which required those will get.
 // 		    3. Using caching, store the frequently used data in memory.
 // 		    4. Pagination, instead of load large data at one time, use LIMIT/ OFFSET.
 
@@ -119,3 +119,16 @@
 // Limit → controls how many you want per page.
 // LastEvaluatedKey → DynamoDB automatically gives you when more data remains.
 // ExclusiveStartKey → you send that key back for the next page.
+
+//---> 9. How implement Pagination in REST API?
+//          1. For REST api pagination, normally will use the limit and cursor parameters.
+//          2. In dynamoDb will use the lastEvaluatedKeys as the cursor.
+//          3. And api returns the current and next cursor.
+//          4. Using this we can fetch the further records.
+
+//Simple rule:
+
+limit → how many records to return
+cursor → where to continue
+LastEvaluatedKey → DynamoDB's continuation key
+ExclusiveStartKey → used to fetch the next page

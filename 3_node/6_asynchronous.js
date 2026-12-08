@@ -20,10 +20,10 @@
 //---> How does Node.js achieve scalability on multi-core systems?
 //      1. NodeJs is single threaded, so CPU heavy operations will block the event loop.
 //      2. To achieve this using Worker threads and Cluster module.
-//              1. Cluster Module: 
+//              1. Cluster Module:
 //                      1. Cluster module allows us to create multiple processes using the cpu cors.
 //                      2. Due to this it can handle multiple requests simultaneously.
-//              2. Worker Threads:     
+//              2. Worker Threads:   
 //                      1. Using work thread we can handle heavy cpu intensive tasks like file processing, pdf generation, 
 //                         heavy calculations like that.
 //                      2. Using single cpu process and created the additional threads.

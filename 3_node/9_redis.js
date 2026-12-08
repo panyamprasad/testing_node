@@ -13,7 +13,6 @@
 
 // ---> When will store data in Redis?
 //         1. When we fetch the data from db or external api, the data will expiry shortly. The expire time will add when store the data.
-
 //         2. So we can store it in Redis, and from the next requests will get it from redis. If the data is not available in redis then again api call will happen.
         
 //         3. It mean Redis is temporary storage, and it is very fast compare to db.

@@ -106,7 +106,7 @@ const params = {
 
 // We have to add the numeric attribute like expiretime.
 // We have to enable to TTL for the table and we have to tell db which attribute to use.
-// Basically use this for 
+// Basically use this for
 // OTP/Tokes
 // Temporary notifications
 // session Handling

@@ -70,7 +70,7 @@
 // 			    Ex: To other lambda service, SNS topic or SQS
 // 	--------------------------------------------------------------------------------------
 // ---> 10. How to secure AWS Lambda?
-// 		    1. Apply the the IAM Role and polices.
+// 		    1. Apply the IAM Role and polices.
 // 		    2. Never hard code the credentials.
 // 		    3. Maintain the environment variables with encryption.
 // 	--------------------------------------------------------------------------------------
@@ -83,10 +83,6 @@
 // 		    1. Avoid the failure we should increase the limit.
 // 		    2. Configure the SQS or eventBridge queue
 // 		    3. Set the reserve concurrency for critical lambdas (Like payments).
-// 	--------------------------------------------------------------------------------------
-// ---> 12. How do SQS or EventBridge help prevent Lambda failures when concurrency limit is exceeded?
-// 		    1. Using the sqs or event bridge to stop the failure because , it will store the requests instead of sending them directly to lambda.
-// 		    2. SQS hold the pending request safely.
 // 	---------------------------------------------------------------------------------------
 // ---> 13. What is Provisioned Concurrency?
 // 		    1. Provisioned Concurrency is used to avoid cold start issues.
@@ -105,32 +101,54 @@
 // 			    3. CloudFormation
 // 		    -- Using the ci-cd pipeline we can deploy the code to cloud, when code push to github, the pipeline will trigger, in pipeline will install the dependencies and run the testcases, once everything is success, using the docker/kubernetes create the docker image and deploy the image and deploy and monitor. Once it's done code will push to the cloud. AFter deployment we can do the testing and verify the logs.
 // 	----------------------------------------------------------------------------------------
-// ---> 16. If one of the service is failed What will do?
-// 		    1. If any one service is failed, 1st we do the retry mechanism using the retry dependencies.
-// 		    2. After certain retries still it's failing, we can push this event in DLQ.  It is pending message inbox. Developer or devops team verify and take the further action.
-// 		    3. Rollback Mechanism: If a payment is failed after placed the order, we might be revert the remains process and send the message to the user.
-//---------------------------------------------------------------------------------------------------------
 
-//---> How to integrate lambda and APIGateway?
-    // We can integrate lambda and APIGateway from AWS console and yaml configuration.
-    // From AWS Console, before integration we should create the both lambda and APIGateway, after in apiGateway we have the go integrate section, select the lambda and proper configuration.
-    // From the serverless we can easily integrate both lambda and gateway using the simple yaml configurations, it will faster and simple.
+// ---> 16. What is coldStart? How to fix this?
+//          1. If any lambda we didn't used for a while, after some time we trigger this, it will take little more time compare 
+//             to previous exectuion time, it's called clodStart.
+//          2. Fix: We can't completely fix this issue, but we should refactor the code with small functions, remove the unused
+//             dependencies, use the faster languages like node.
+//          3. But if we use the Provisioned Concurrency we can eliminate complete cold start, but it will chargable.
+//
+// 	----------------------------------------------------------------------------------------
 
-// ---> What is coldStart? How to fix this?
-    // If any lambda we didn't used for a while, after some time we trigger this, it will take little more time compare to previous exectuion time, it's called clodStart.
-    // Fix: We can't completely fix this issue, but we should refactor the code with small functions, remove the unused dependencies, use the faster languages like node.
-    // But if we use the Provisioned Concurrency we can eliminate complete cold start, but it will chargable.
+// ---> 17. What is different between rateLimit, Concurrency and throttling?
+//          RateLimit:
+//              1. Ratelimit means limitation of request flow.
+//              2. How many requests should allow within a specific time period.
+//              3. For example we configure 50 rateLimit per sec, if it's cross 50 it will restricts and throttling.
+//              4. In gateway level we can configure RateLimit.
+//
+//          Concurrency:
+//              1. Concurrency means how many lambda execution will happen at the same time.
+//              2. In each aws account we have 1000 concurrency will be there. If required will increase it.
+//              3. There are two types of Concurrency is there:
+//                  - Reserved Concurrency:
+//                      - Reserved means if any lambda if we assign any specific concurrency it's reserved concurrency.
+//                  - Provisioned Concurrency:
+//                      - Use this we can overcome the Cold Start issues.
+//
+//          Throttling:
+//              1. Throttling means AWS is rejected or delaying a request because the configure limit will exceeded.
+//              2. For example first 50 requests are executing.
+//              3. 51 is came but there is no available limit, so it will throw 429 too many request error.
+//
+// 	----------------------------------------------------------------------------------------
+//
+// ---> 18. How do you handle large payloads or long-running tasks in Lambda?
+//              1. For Large payloads, I prefer using S3, Instead of sending the entire payload through API Gateway.
+//              2. The UI uploads the CSV or excel or any other format files, first will store it in S3, then will process it.
+//              3. For long-running operations, I will use SQS to divide the work into smaller batches and process messages
+//                 asynchronously.
+//              4. For long running tasks, I don't keep one lambda to run long time, better to we can use SQS background
+//                 processing or else Step Functions, when we have multiple steps in business workflow.
+//              5. And also we can handle failures or retries using DLQ and CloudWatch logs.
+//
+// 	----------------------------------------------------------------------------------------
 
 // ---> How does lambda Scale the traffic?
     // For every request lambda will create the new instance for function.
     // This allows to handle multiple requests in parallel.
     // Don't need any configuration.
-
-// ---> How does IAM work with Lambda?
-    // IAM means set of permissions and polices, this lambda wants to use any other services like s3, dynamoDB change, sns/sqs services, we should provide the IAM permissions to this lambda.
-
-// ---> What are resource-based-polices in lambda?
-    // Resource based polices means we have to provide some permission to lambda to access in other services like dynamodb, s3 etc..
 
 // ---> What do you restrict a lambda to access only a specific S3 bucket?
     // Every lambda function runs with a IAM Role.
@@ -144,16 +162,3 @@
 // ---> Can I restrict lambda to only specific folders inside a bucket?
     // Yes, Add the specific ARN resource to IAM Role.(Amazon Resource Name).
     // ARN means full address of resource, it will use IAM Policies, CloudFormation templates etc.
-
-// ---> How do you handle large payloads or long-running tasks in Lambda?
-    // Lambda have some limits to send the payloads. 
-            // For direct invoke it will allow the 6mb size.
-            // For Async calls it will also 256 mb size.
-    // But large payloads / log running tasks we have other solutions:
-        // Large Payloads:
-            // Instead of sending the full data to lambda, can store it in S3.
-            // We pass only s3 object key to lambda.
-            // From object key lambda will read the data chuck by check.
-
-        // Log running tasks:
-            // Use the step functions.

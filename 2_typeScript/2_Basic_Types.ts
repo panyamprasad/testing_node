@@ -14,6 +14,7 @@
 //          2. Undefined: After variable declaration, if we can't assign any value it will give undefined.
 //                  let name;
 //                   console.log(name); -- output: undefined
+//
 // ----------------------------------------------------------------------
 //
 // ---> 3. array, tuple:
@@ -59,7 +60,7 @@ value.toUpperCase(); // ✅ Compiles but crashes at runtime
 //
 //          2. Unknown:
 //              1. Compare to ANY unknown is safer.
-//              2. When use Unknown we have to check the type.   
+//              2. When use Unknown we have to check the type.
 //              3. Recommended for unknown data like API response, userData etc.
 let val: unknown = "Hello";
 
@@ -73,11 +74,11 @@ if (typeof val === "string") {
 // 
 // ------------------------------------------------------------------------
 // ---> 6. What is Difference between Interface & Type?
-//          1. Both Interface & Type are using for define the data structures in TypeScript.
-//          2. Using Interface we can declare the object contracts and it will support merging.
-//          3. But Type is more flexible compare to Interface.
-//          4. Using this define objects, Union Types, Tuples, Primitives.
-//          5. So in most object based senarios will use both Interface and Type.
+//          1. Both Interface & Type are using for define the object structures in TypeScript.
+//          2. Class Implement is possible in Interface and type.
+//          3. Merging is possible in Interface not in Type.
+//          4. Type support Union Types, Tuples, Primitives, but Interface is not support.
+//          5. Interface use the extends, In type will use intersection &.
 //          6. But Type preferred most advanced features.
 //          7. Interface will use Object contracts and class implementations. 
 // ------------------------------------------------------------------------
@@ -113,3 +114,13 @@ type Lead = EmployeeType & Manager;
 //              - A private member can access only inside the class.
 //          - Protected:
 //              - A Protected member can access inside the class and child classes.
+//
+// -------------------------------------------------------------------------
+//
+//---> 12. What is Dictionary?
+//          - Dictionary is a data structure used to store key-value pairs.
+//          - We can access the value using key, instead of index.
+//          - We commonly implement dictionaries using:
+//                  1. Records
+//                  2. Index Signatures
+//                  3. Map

@@ -119,25 +119,16 @@
 
 // 👉 Interview Question: “How do you handle large payloads in Amazon API Gateway?"
 //     Ans:
-        // 1st we have to understand why this is the problem?
-            // 1. API Gateway allow the max payload size is 10 Mb for request and response.
-            // 2. If we try to send more than this we get the error 413 Payload too large error.
-        
-        // So We have to handle this problem like below:
-            // 1. Instead of sending the large size of payload or file from the api gateway we should use the s3.
-            // 2. Using S3 we can generate the pre-defined url.
-            // 3. So the client directly upload and download the files from the S3.
-            // 4. API gateway request handle the metaData not direct file.
-        
-        // For Example:
-            // 1. Client call the 'generateUploadUrl' endpoint.
-            // 2. Lambda returns the pre-signed url.
-            // 3. Client upload the file directly to s3.
-            // 4. Lambda directly trigger the s3 and get the data.
-        
-        // The main issue of to follow this:
-            // 1. No payload limit issue.
-            // 2. Faster upload/download. And reduce the cost of lambda and api gateway.
+//          1. If api gateway payload size is too large, I would avoid sending the complete payload through the gateway.
+//          2. First I will check what is payload size limit.
+//          3. For large files such as images, videos, audios or CSV files, I would use s3.
+//          4. Or for file upload or download I will use the pre-signed url.
+//          5. For large JSON payloads, I would try to reduce the payload and remove unnecessary fields, and
+//             use the pagination, filtering or split the request into smaller requests.
+//          6. If all the fields are required, we can't remove the data, better to will split the request into small pieces will process.
+//          7. If the request contains large number of records, will process it using batches.
+//          8. Or very large will use the asynchronous processing, if the architecture support.
+//          9. Like this will handle the large payload or files process in gateway.
         //-----------------------------------------------------------
 
         // For large files we have to use the binary data. It should be enable in Api Gateway.

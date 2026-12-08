@@ -15,12 +15,14 @@
 // 				Avoid full table scans.
 // 				Make data retrieval faster and more efficient.
 //      ---------------------------------------------------------------------------------
-	
+
 //---> 2. What is Redis how will connect? how to store data in Redis? What is difference between Redis/DynamoDB?
 // 			1. Redis means Remote Dictionary Server.
 // 			2. Use this we can store the temporary data in the ram not in disk.
-// 			3. Basically we can use the Redis install the redis dependency and we can create the client and we connect to the redis. Use the set for store and get for fetch the data from redis.
-// 			4. For example: when we fetch the data from the db or else some another service, we can store the response in the redis for a particular time period.
+// 			3. Basically we can use the Redis install the redis dependency and we can create the client and we connect to the redis. 
+//             Use the set for store and get for fetch the data from redis.
+// 			4. For example: when we fetch the data from the db or else some another service, we can store the response in the redis 
+//             for a particular time period.
 // 			5. If we tried again same service or same api call we can get the data from redis in between the same time period.
 // 			6. Instead of db calls we can use the redis.
 // 			7. Increase the performance and reduce the cost, and reduce the database load.

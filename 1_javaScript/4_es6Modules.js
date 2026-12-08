@@ -35,7 +35,7 @@ console.log(age); // 38
 // Rest Operator is used to collect the array and object variables.
 // Example:
 // 1. Speard Operator
-const array1 = [1, 2, 3]; 4
+const array1 = [1, 2, 3];
 const array2 = [4, 5, 6];
 const combinedArray = [...array1, ...array2];
 console.log(combinedArray); // [1,2,3,4,5,6]

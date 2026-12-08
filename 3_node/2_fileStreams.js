@@ -1,4 +1,5 @@
-// File System & Streams
+// Fi
+// le System & Streams
 // --- File System ---
 //      1. Node js have the in build function as fs module(file system).
 //      2. The file system allows us to read, write, update, delete and rename the files, in both synchronously and asynchronously.
@@ -17,7 +18,7 @@ fs.readFile('C:/Users/prasad/OneDrive/Desktop/VCM/JavaScript/eventLoop.txt', 'ut
 //      4. NodeJs have 4 different types of streams.
 //          1. Readable --> Reading data
 //          2. Writable --> writing data
-//          3. Duplex --> Both read and write
+//          3. Duplex --> Both read and write like chatting application, real time processing will use
 //          4. Transform --> Modify the data.
 //      Example:
 // const fs = require('fs');
@@ -55,6 +56,12 @@ fileStream.on('end', () => {
 //          1. Buffer is temporary storage in memory.
 //          2. It hold the binary data when reading/writing the file.
 //          3. Once it's done it will process.
+//          4. There are some important buffer methods are there:
+//              - Buffer.from(): It will create the Buffer from a string, array or other supporting input.
+//              - Buffer.alloc(): It will create the buffer initialized with zero.
+//              - Buffer.byLength(): Gets the byte length of a string of data.
+//              - Buffer.isBuffer():
+//              - buf.toString(): Converts buffer data to string.
 //          Example:
 const buffer = Buffer.from("Hello");
 console.log(buffer);
@@ -98,3 +105,5 @@ stream.on('data', chunk => {
 
 // Upload Lambda -> S3 -> Lambda Trigger -> SQS -> Lambda Workers -> DynamoDB.
 // Here we need IAM Permission for upload for read and push to sqs and store to DynamoDB.
+
+//---> 

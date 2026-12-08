@@ -47,7 +47,7 @@ const params = {
 //
 //---> 5. If we have the data in csv file and it will very large file huge data is there? How will store the data in db?
 //          1. For large files should never read whole file at once, instead of that we have to use streams then will process it.
-//          2. 1st we have to store the file in s3 using steam.
+//          2. 1st we have to store the file in s3 using stream.
 //          3. After store the file we have two approaches to push the data to dynamoDB.
 //              1. Approach One:
 //                  1. We have to read the file from s3 using steam.

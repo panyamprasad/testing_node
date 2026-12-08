@@ -12,14 +12,14 @@
 // 			3. This way I can find and fix  the issues quickly.
 	
 // ---> 3. How node will work? if it is single threaded?
-// 		1. NodeJs is single threaded, but it will handle the asynchronous operations without blocking the code using the event loop.
-// 		2. In the event loop it have the multiple phases to handle the asynchronous operations. The phases are like below:
-// 			timer phase: This phase event loop execute the setTimeout and setIntervals.
-// 			inputPhase: This phase event loop execute the all input callbacks.
-// 			PollPhase: This phase it will poll the new input operations like reading files or network calls.
-// 			CheckPhase: This phase setImmediate will execute.
-// 			microTasks: This phase promises, async/await functions will execute.
-// 		3. Like this nodeJs will work.
+// 		1. Yes NodeJs is single thread, it doesn't means it will execute one task at a time, it means it will use single main thread.
+//		2. Event though it will handle the asynchronous multiple input operations without blocking the main thread using Eventloop &
+//		   Libuv thread pool.
+//		3. When the asynchronous input operation is complete, it's callback is ready, and event loop process this to callstack when
+// 		   callstack will be free.
+//		4. If any CPU intensive tasks like file processing, document generation or heavy calculations instead of block the main loop
+//			we can use the worker thread and process this.
+//		5. Like this Node will execute asynchronous operations even it is single thread. 
 	
 // ---> 4. Challenging task?
 // ---> 5. Brief Introduction?

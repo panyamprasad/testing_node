@@ -1,0 +1,27 @@
+MySQL interview preparation roadmap
+1. Phase 1 – SQL fundamentals
+   SELECT, WHERE, ORDER BY, DISTINCT, LIMIT, INSERT, UPDATE, DELETE
+   Foundation
+
+2. Phase 2 – Joins
+   INNER, LEFT, RIGHT, SELF JOIN and practical JOIN queries
+   Highest priority
+
+3. Phase 3 – GROUP BY and subqueries
+   COUNT, SUM, AVG, HAVING, nested queries
+
+4. Phase 4 – Indexes and performance
+   Index types, composite indexes, EXPLAIN, query optimization
+   Highest priority
+
+5. Phase 5 – Database design
+   Primary keys, foreign keys, constraints, normalization
+
+6. Phase 6 – Transactions
+   ACID, COMMIT, ROLLBACK, locking, isolation levels
+
+7. Phase 7 – Advanced SQL
+   CTE, window functions, ROW_NUMBER, RANK, DENSE_RANK
+
+8. Phase 8 – Node.js + MySQL integration
+   Connection pooling, CRUD APIs, transactions, SQL injection prevention

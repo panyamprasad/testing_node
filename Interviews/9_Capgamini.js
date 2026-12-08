@@ -82,6 +82,11 @@
 //          2. The hidden time is called visibility timeout.
 //          3. The consumer process this message during this time, and its success, delete message from Queue.
 //          4. If it's fail other consumer can pull the message and process it.
+//          5. Default visibility timeout is 30 seconds, but we can configure it based on our requirement.
+//          6. Maximum visibility timeout is 12 hours, and minimum is 0 seconds.
+
+//  Retention: how long SQS keeps the message → up to 14 days [minimum 1 minute, maximum 14 days, default 4 days]
+//  Visibility timeout: how long a received message is hidden from other consumers → up to 12 hours  
 //
 //---> What types of Queues are there in SQS?
 //          1. AWS SQS Provide two types of Queues:
@@ -129,6 +134,13 @@
 //                  - Authentication Improvements etc...
 //
 //---> What is Capacity mode in DynamoDB?
+//      - Capacity mode tells the dynamoDB how should we handle the read/write capacity.
+//      - There are two types or capacity modes are there.
+//          - On-Demand
+//          - Provisioned
+//      - On-Demand: We don't need to specify the number of read/write units, automatically it will handle based on traffic.
+//      - Provisioned: Here we should specify the how much capacity need. Use this when traffic is predictable.
+//
 //---> What is CloudFormation?
 //---> What is ColdStart & Warm Start?
 //          - Warm start means when AWS Lambda reuse the existing running environment, instead of create from scratch.

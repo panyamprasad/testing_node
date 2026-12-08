@@ -1,0 +1,27 @@
+// DDL: Data Definition Language. There are three main commands in DDL: CREATE, ALTER, DROP AND TRUNCATE.
+
+// CREATE: This command is used to create a new table, database, index or view in the database.
+// ALTER: This command is used to modify an existing record in the database.
+// DROP: This command is used to delete a  existing table, database, index in the database.
+// TRUNCATE: This command is used to delete all the records from the table, but not delete the table itself. 
+//           - It is faster than DELETE command because it does not delete each row one by one.
+//           - It resets the auto-increment value to zero.
+
+// Example of CREATE command:
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    position VARCHAR(100) NOT NULL,
+    salary DECIMAL(10, 2) NOT NULL
+);
+
+// Example of ALTER command:
+ALTER TABLE employees
+ADD COLUMN department VARCHAR(100);
+
+// Example of DROP command:
+DROP TABLE employees;
+
+// Example of TRUNCATE command:
+TRUNCATE TABLE employees;
+

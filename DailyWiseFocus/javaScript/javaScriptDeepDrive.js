@@ -331,8 +331,8 @@
 // --------------------------------------------------------------------------------------------------
  // --- this keyword ---
  // This is the special keyword in Javascript, It's refer to the object that is currently calling the function.
- // The value of the this depends on where and how funciton is calling.
- // This is using in different scinorios.
+ // The value of the this depends on where and how function is calling.
+ // This is using in different scenarios.
  // GlobalScope, here it will refer to the global object.
  // Inside the object method: Here it will refer the object and access the values.
  // In normal functions this is dynamic, it means it depends on how the function is called.

@@ -1,10 +1,10 @@
-//---> Self introduction
-//---> Project explanation
-//---> What Container you are using in deployment
-//---> How NodeJs Handle Concurrency
+//---> Self introduction?
+//---> Project explanation?
+//---> What Container you are using in deployment?
+//---> How NodeJs Handle Concurrency?
 //---> NodeJs is single thread how it will work?
-//---> How will handle CPU Intensive tasks
-//---> What are the Cluster? what is Cluster Modules
+//---> How will handle CPU Intensive tasks?
+//---> What are the Cluster? what is Cluster Modules?
 //---> What are the advantages or MicroServices
 //          - Faster development: Multiple teams can work on different services simultaneously.
 //          - Easily Deployment: There is no dependency for one service to another service we can deploy easily.

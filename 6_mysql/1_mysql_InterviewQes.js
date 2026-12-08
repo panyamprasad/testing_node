@@ -13,7 +13,8 @@
 //------------------------------------------------------------
 
 // 🟡 3. Difference between SQL & MYSQL?
-// SQL is a language used for writing queries and managing databases, while MYSQL is a database it will use the SQL language to manage the data.
+// SQL is a language used for writing queries and managing databases,
+//  while MYSQL is a database it will use the SQL language to manage the data.
 // SQL is used to perform operations on the data, while MYSQL is used to store and retrieve data from the database.
 // SQL is a standard language, while MYSQL is a specific implementation of that language.
 //------------------------------------------------------------

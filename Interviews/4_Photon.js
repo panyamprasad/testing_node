@@ -11,6 +11,11 @@
 //---> 11. Git Stash & Git Rebase
 //---> 12. What is Hoisting
 //---> 13. What is Cluster
+// "In Node.js, by default, JavaScript runs on a single main thread. If our server has multiple CPU cores, we can use the Cluster module to create multiple worker processes.
+
+// The primary process manages these workers, and each worker handles incoming requests. All workers can share the same server port.
+
+// If one worker crashes, we can restart it from the primary process. This helps us utilize multiple CPU cores and improve application scalability."
 //---> 14. What is Closure
 //---> 15. What is Promise
 //---> 16. CI-CD experience
@@ -36,3 +41,73 @@ function removeDuplicates(arr) {
     return unique;
 }
 console.log(removeDuplicates([21, 1, 2, 13, 21, 22, 1, 1, 2, 21, 24, 3, 22]))
+
+// -------------------------------------------------------------------------------
+
+//---> What is Event loop?
+//---> What is Gateway?
+//---> After User login to account after complete the authentication how the profile details will come?
+//---> How will increase the Performance of REST API's?
+//---> How you will prevent the duplicate orders, when user order same order twice?
+//---> 
+
+//---> let words = ["eat","tea","tan","ate","nat","bat"]
+// Output:
+// [
+// ["eat","tea","ate"],
+// ["tan","nat"],
+// ["bat"]
+// ]
+
+function getValues(words){
+    const map = new Map();
+
+    for(let word of words){
+        const val = word.split('').sort().join('');
+
+        if(!map.has(val)){
+            map.set(val, []);
+        }
+
+        map.get(val).push(word);
+    }
+
+    return Array.from(map.values());
+}
+
+console.log(getValues(words));
+
+// ------------------------------------------------------------------------------
+
+// What is the output?
+
+console.log("A");
+
+for (var i = 0; i < 3; i++) {
+  setTimeout(() => console.log(i), 0);
+}
+
+Promise.resolve()
+  .then(() => console.log("C"))
+  .then(() => console.log("D"));
+
+console.log("E");
+
+// ------------------------------------------------------------------------------
+// What is the output?
+const obj = {
+  name: "John",
+  getName() {
+    return this.name;
+  }
+};
+ 
+const fn = obj.getName;
+ 
+console.log(fn());
+console.log(obj.getName());
+
+// Here we are assign the function to another variable.
+// We are copying only function reference not an object.
+// So when we call fn directly, Javascript doesn't now, the function is coming form obj.
+// So it's giving undefined.
